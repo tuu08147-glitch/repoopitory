@@ -2,15 +2,15 @@
 
 #### Your name
 
-TODO
+Curtis Ellis-Johnson
 
 #### Your section leader's name
 
-TODO
+Curtis Ellis-Johnson
 
 #### Project title
 
-TODO
+Pong Game
 
 ***
 
@@ -18,12 +18,12 @@ Short answers for the below questions suffice. If you want to alter your plan fo
 
 #### What have you done for your project so far?
 
-TODO
+the members in my group have chosen who does what in the project
 
 #### What have you not done for your project yet?
 
-TODO
+We havent started the code yet.
 
 #### What problems, if any, have you encountered?
 
-TODO
+I noticed that LOVE doesnt run on my Macbook because it cant tell if it has malware or not so ill figure it out soon.
