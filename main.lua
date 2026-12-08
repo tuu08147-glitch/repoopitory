@@ -38,6 +38,15 @@ require 'Paddle'
 -- but which will mechanically function very differently
 require 'Ball'
 
+taunts = {
+    'Skill issue.',
+    'Better luck next time, not!',
+    'Beep boop. Easy.',
+    'Im just a rectangle, and I scored..',
+    'Ive played toddlers better than you.',
+}
+currentTaunt = ''
+
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
 
@@ -75,7 +84,8 @@ function love.load()
     sounds = {
         ['paddle_hit'] = love.audio.newSource('sounds/paddle_hit.wav', 'static'),
         ['score'] = love.audio.newSource('sounds/score.wav', 'static'),
-        ['wall_hit'] = love.audio.newSource('sounds/wall_hit.wav', 'static')
+        ['wall_hit'] = love.audio.newSource('sounds/wall_hit.wav', 'static'),
+        ['ai_scored'] = love.audio.newSource('sounds/oh-brother-this-guy-stinks.mp3', 'static')
     }
 
     -- initialize window with virtual resolution
@@ -141,7 +151,7 @@ function love.update(dt)
             sounds['paddle_hit']:play()
         end
         if ball:collides(player2) then
-            ball.dx = -ball.dx * 1.03
+            ball.dx = -ball.dx * 1.10
             ball.x = player2.x - 4
 
             -- keep velocity going in the same direction, but randomize it
@@ -174,6 +184,8 @@ function love.update(dt)
             servingPlayer = 1
             player2Score = player2Score + 1
             sounds['score']:play()
+            sounds['ai_scored']:play()      
+            currentTaunt = taunts[math.random(#taunts)]
 
             -- if we've reached a score of 10, the game is over; set the
             -- state to done so we can show the victory message
@@ -287,13 +299,14 @@ function love.draw()
 
     if gameState == 'start' then
         love.graphics.setFont(smallFont)
-        love.graphics.printf('Welcome to Pong!', 0, 10, VIRTUAL_WIDTH, 'center')
-        love.graphics.printf('Press Enter to begin!', 0, 20, VIRTUAL_WIDTH, 'center')
+        love.graphics.printf('Professor Rosen, Welcome to a the easiest pong game ever!', 0, 10, VIRTUAL_WIDTH, 'center')
+        love.graphics.printf('Press Enter to be humbled by a rectangle xD!', 0, 20, VIRTUAL_WIDTH, 'center')
     elseif gameState == 'serve' then
         love.graphics.setFont(smallFont)
         love.graphics.printf('Player ' .. tostring(servingPlayer) .. "'s serve!", 
             0, 10, VIRTUAL_WIDTH, 'center')
         love.graphics.printf('Press Enter to serve!', 0, 20, VIRTUAL_WIDTH, 'center')
+        love.graphics.printf(currentTaunt, 0, 40, VIRTUAL_WIDTH, 'center')
     elseif gameState == 'play' then
         -- no UI messages to display in play
     elseif gameState == 'done' then
